@@ -6,13 +6,10 @@ import java.util.List;
 public class ChatController {
     private final ChatModel model;
     private final ChatService chatService;
-    private final MainFrame mainFrame; 
-    
     private ChatPage view;
     private Integer userId = null; // Current logged-in user ID (null for guest)
 
     public ChatController(MainFrame mainFrame, ChatModel model, ChatService chatService) {
-        this.mainFrame = mainFrame;
         this.model = model;
         this.chatService = chatService;
         
