@@ -36,13 +36,14 @@ public class HistoryPage extends JPanel {
     public void loadHistory(Integer userId) {
         listModel.clear();
         
-        // Fetch history first
+        // Fetch history for the current user/guest
         List<ChatMessage> history = dbManager.getChatHistory(userId);
 
         if (userId == null) {
             listModel.addElement("------------------------------------------------------------------");
             listModel.addElement("STATUS: GUEST SESSION");
-            listModel.addElement("Note: Guest session does not stores history. Log in to save it permanently.");
+            // FIX: Corrected message. History IS saved (with NULL ID), but not linked to an account.
+            listModel.addElement("Note: This history is saved locally (with NULL user_id). Log in to link history permanently.");
             listModel.addElement("------------------------------------------------------------------");
         } else {
             listModel.addElement("------------------------------------------------------------------");
@@ -50,9 +51,12 @@ public class HistoryPage extends JPanel {
             listModel.addElement("History for User ID: " + userId + " (Saved to Database)");
             listModel.addElement("------------------------------------------------------------------");
         }
-        if (userId != null) {
+        
+        // FIX: Removed the restrictive 'if (userId != null)' wrapper. 
+        // We display history regardless of user ID, as 'history' already contains the correct data.
         if (history.isEmpty()) {
-            listModel.addElement("\nNo history found for this "+userId);
+            String userStatus = (userId != null) ? "User ID " + userId : "this guest session";
+            listModel.addElement("\nNo history found for " + userStatus + ".");
         } else {
             for (int i = 0; i < history.size(); i += 2) {
                 ChatMessage userMsg = history.get(i);
@@ -68,7 +72,6 @@ public class HistoryPage extends JPanel {
                 }
                 listModel.addElement("------------------------------------------------------------------"); 
             }
-        }
         }
     }
     
