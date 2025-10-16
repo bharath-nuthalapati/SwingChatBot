@@ -1,0 +1,10 @@
+# Build outputs
+bin/
+out/
+
+# IDE and OS artifacts
+.DS_Store
+*.log
+
+# Misc workspace files
+Untitled.rtf
